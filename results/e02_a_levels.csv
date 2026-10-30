@@ -1,0 +1,5 @@
+senaryo,qubit,rota_degiskeni,slack,etkilesim,gecerli_dizi,P_rastgele_gecerli,ceza_A,qubo_maliyet,klasik_maliyet,dogrulandi
+1) Yalnız mesafe,30,29,1,435,14,1.30385160446167e-08,3.0,148.8196,148.8196,True
+2) Mesafe + tehdit (ceza),30,29,1,435,14,1.30385160446167e-08,3.0,148.8196,148.8196,True
+3) Mesafe + enerji (tehditsiz),21,20,1,210,5,2.384185791015625e-06,3.0,156.2763,156.2763,True
+4) Mesafe + tehdit + enerji (ceza),21,20,1,210,5,2.384185791015625e-06,3.0,264.7392,264.7392,True

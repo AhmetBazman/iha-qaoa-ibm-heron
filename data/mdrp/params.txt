@@ -1,0 +1,21 @@
+
+# MDRP-P Benchmark Dataset
+# Drone operational parameters used in the computational experiments
+
+# Q : Maximum payload capacity of drone k (kg)
+Q = 3.0
+
+# Emax : Maximum battery energy capacity
+Emax = 600
+
+# alpha: Energy consumption coefficient related to drone mass (kW/kg)
+alpha = 0.217
+
+# beta : Energy consumption coefficient related to travel distance (kW)
+beta = 0.185
+
+# v : Average operational speed of drone k (km/h)
+v = 113
+
+# mass : Empty mass of drone k (kg)
+mass = 1.5

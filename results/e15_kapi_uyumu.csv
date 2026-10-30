@@ -1,0 +1,7 @@
+uyum,nokta,a,g_yarim,R2,g_yarim_GA_alt,g_yarim_GA_ust
+"tüm noktalar, ağırlıksız",20,0.8981,220.5,0.703,158.2,336.9
+"tüm noktalar, a = 1",20,1.0,186.0,0.685,142.1,235.8
+"tüm noktalar, binom ağırlıklı",20,1.0307,134.1,0.571,91.2,244.4
+"ibm_fez hariç, ağırlıksız",17,0.9126,223.8,0.702,144.2,366.1
+"yalnız rota seçimi, ağırlıksız",14,0.755,289.8,0.573,180.0,579.3
+"tüm noktalar, log-uzay (e08 yöntemi)",20,0.8609,221.3,,,

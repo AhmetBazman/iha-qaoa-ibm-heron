@@ -1,0 +1,30 @@
+MDRP-P-n21-k2 / 6 düğüm: 6 düğüm (depo + 5 müşteri), 2 İHA, toplam talep 3.17 kg, Q=3.0 kg, Emax=0.600 kWh (600 Wh varsayımı), 1 tehdit bölgesi
+Tehdit bölgesi (terrainStruct_c_70_40_nofly.mat ölçeklendi): merkez (45.9, 47.9), r=6.0
+
+=== 1) Yalnız mesafe
+  İHA1: D → 4 → 8 → 18 → 17 → D      uzunluk  117.20 km | yük 2.48 kg | enerji 0.846 kWh | tehdit  0.00 km
+  İHA2: D → 20 → D                   uzunluk   31.62 km | yük 0.69 kg | enerji 0.164 kWh | tehdit  0.00 km
+  toplam uzunluk 148.82 km, maliyet 148.82 → GEÇERLİ
+  tam sayım 148.82 (4 ms, 29 uygun rota) | MILP 148.82 (294 ms, 60 ikili değişken) | UYUŞUYOR
+
+=== 2) Mesafe + tehdit (ceza)
+  İHA1: D → 4 → 8 → 18 → 17 → D      uzunluk  117.20 km | yük 2.48 kg | enerji 0.846 kWh | tehdit  0.00 km
+  İHA2: D → 20 → D                   uzunluk   31.62 km | yük 0.69 kg | enerji 0.164 kWh | tehdit  0.00 km
+  toplam uzunluk 148.82 km, maliyet 148.82 → GEÇERLİ
+  tam sayım 148.82 (2 ms, 29 uygun rota) | MILP 148.82 (46 ms, 60 ikili değişken) | UYUŞUYOR
+
+=== 3) Mesafe + enerji (tehditsiz)
+  İHA1: D → 4 → 18 → 8 → D           uzunluk   92.56 km | yük 1.35 kg | enerji 0.553 kWh | tehdit 11.20 km
+  İHA2: D → 17 → 20 → D              uzunluk   63.72 km | yük 1.82 kg | enerji 0.420 kWh | tehdit  0.00 km
+  toplam uzunluk 156.28 km, maliyet 156.28 → GEÇERLİ
+  tam sayım 156.28 (2 ms, 20 uygun rota) | MILP 156.28 (277 ms, 60 ikili değişken) | UYUŞUYOR
+
+=== 4) Mesafe + tehdit + enerji (ceza)
+  İHA1: D → 4 → 8 → 18 → D           uzunluk   94.81 km | yük 1.35 kg | enerji 0.559 kWh | tehdit 10.62 km
+  İHA2: D → 17 → 20 → D              uzunluk   63.72 km | yük 1.82 kg | enerji 0.420 kWh | tehdit  0.00 km
+  toplam uzunluk 158.52 km, maliyet 264.74 → GEÇERLİ
+  tam sayım 264.74 (2 ms, 20 uygun rota) | MILP 264.74 (447 ms, 60 ikili değişken) | UYUŞUYOR
+
+=== 5) Mesafe + tehdit + enerji (yasak)
+  Uygun çözüm yok (tam sayım ve MILP).
+Kaydedildi: /home/claude/tez/results/e01_baseline.csv ve /home/claude/tez/results/e01_routes.png

@@ -1,0 +1,28 @@
+ornek,seviye,kodlama,qubit,etkilesim,sonuc,sure_s
+4d,distance,rota_secimi,7,15,DOĞRU,0.0
+4d,distance,konum,18,87,DOĞRU,0.2
+4d,distance,kenar,48,324,DOĞRU,21.4
+4d,threat,rota_secimi,7,15,DOĞRU,0.0
+4d,threat,konum,18,87,DOĞRU,0.2
+4d,threat,kenar,48,324,DOĞRU,21.9
+4d,energy,rota_secimi,7,15,DOĞRU,0.0
+4d,energy,konum,18,87,ENERJİ İHLALİ,0.2
+4d,energy,kenar,48,324,ENERJİ İHLALİ,22.8
+5d,distance,rota_secimi,15,80,DOĞRU,0.1
+5d,distance,konum,32,232,DOĞRU,6.0
+5d,distance,kenar,84,700,KANITLANAMADI,120.1
+5d,threat,rota_secimi,15,80,DOĞRU,0.1
+5d,threat,konum,32,232,DOĞRU,6.8
+5d,threat,kenar,84,700,KANITLANAMADI,120.0
+5d,energy,rota_secimi,13,54,DOĞRU,0.1
+5d,energy,konum,32,232,ENERJİ İHLALİ,6.8
+5d,energy,kenar,84,700,KANITLANAMADI,120.0
+6d,distance,rota_secimi,29,317,DOĞRU,0.8
+6d,distance,konum,68,1247,KANITLANAMADI,120.1
+6d,distance,kenar,173,2502,atlandı (çok büyük),0.0
+6d,threat,rota_secimi,29,317,DOĞRU,1.0
+6d,threat,konum,68,1247,KANITLANAMADI,120.1
+6d,threat,kenar,173,2502,atlandı (çok büyük),0.0
+6d,energy,rota_secimi,20,124,DOĞRU,0.2
+6d,energy,konum,68,1247,KANITLANAMADI,120.1
+6d,energy,kenar,173,2502,atlandı (çok büyük),0.0

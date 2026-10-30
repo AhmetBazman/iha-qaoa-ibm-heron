@@ -1,0 +1,172 @@
+"""Deney 21: Şekil 3, 30 Ekim 2026 tekrarı eklenmiş (e19'un devamı).
+
+e19'a göre değişen: 24 Ekim taraması (p ∈ {1, 2, 3} × 3 koşu × 1024 ölçüm) şekilde aynen kalır;
+6 gün sonra aynı yapılandırmayla yapılan p ∈ {1, 2} × 3 koşu × 4000 ölçüm tekrarı ayrı işaretle
+(boş kare) eklenir. İki tarih birleştirilmez; her biri kendi içinde e17 yöntemiyle
+(φ = max(1, χ²/(r − 1)), isabet ve ölçüm φ'ye bölünüp yuvarlanarak Wilson) özetlenir.
+Tekrar için p = 1 / p = 2 karşılaştırması (Fisher, koşu düzeyinde Welch) ve tek koşuların
+gürültüsüz değere göre iki taraflı binom testi de raporlanır.
+
+Veri (yalnızca mevcut CSV'ler; QPU'ya gönderim yok):
+  * qpu_6d_budanmis_M10_p123.csv — 24 Ekim taraması (ibm_fez)
+  * gui_olcumler.csv — 30 Ekim tekrarı (grafik arayüz kaydı; ibm_fez, 6d, budanmış M=10, 4000 ölçüm)
+
+Çıktılar: results/e21_sekil3_tekrar.csv ve makalenin Şekil 3'ü (results/sekil3_derinlik_taramasi.png).
+
+Çalıştırma:  python e21_sekil3_tekrar.py
+"""
+from __future__ import annotations
+
+import csv
+from collections import defaultdict
+from pathlib import Path
+
+from scipy import stats
+
+from e17_heterojenlik import adjusted_wilson, heterogeneity
+from src.stats import wilson
+
+RESULTS = Path(__file__).resolve().parent / "results"
+TARAMA, TEKRAR = "2026-10-24", "2026-10-30"
+
+
+# --------------------------------------------------------------------------
+def _new():
+    return defaultdict(lambda: {"kosular": [], "kapi": [], "ideal": None})
+
+
+def load_sweep():
+    """24 Ekim taraması: p → {"kosular": [(isabet, ölçüm)], "kapi": [...], "ideal": P_ideal}."""
+    sweep = _new()
+    with open(RESULTS / "qpu_6d_budanmis_M10_p123.csv", encoding="utf-8-sig") as f:
+        for r in csv.DictReader(f):
+            d = sweep[int(r["p"])]
+            d["kosular"].append((int(r["optimum_sayisi"]), int(r["shots"])))
+            d["kapi"].append(int(r["iki_qubit_kapi"]))
+            d["ideal"] = float(r["P_opt_ideal"])
+    return dict(sorted(sweep.items()))
+
+
+def load_repeat():
+    """30 Ekim tekrarı (grafik arayüz kaydı), aynı yapılandırmayla süzülerek."""
+    rep = _new()
+    with open(RESULTS / "gui_olcumler.csv", encoding="utf-8-sig") as f:
+        for r in csv.DictReader(f):
+            if not (r["zaman"].startswith(TEKRAR) and r["yontem"] == "QPU" and "ibm_fez" in r["kaynak"]
+                    and r["ornek"] == "6d" and r["kodlama"] == "budanmis" and r["M"] == "10"
+                    and r["amac"] == "cvar" and r["alpha"] == "0.1" and r["shots"] == "4000"):
+                continue
+            d = rep[int(r["p"])]
+            d["kosular"].append((int(r["optimum_sayisi"]), int(r["shots"])))
+            d["kapi"].append(int(r["iki_qubit_kapi"]))
+            d["ideal"] = float(r["P_opt_ideal"])
+    return dict(sorted(rep.items()))
+
+
+def summarize(sweep, tarih):
+    rows = []
+    for p, d in sweep.items():
+        ks, ns = zip(*d["kosular"])
+        k, n = sum(ks), sum(ns)
+        chi2, df, pval, phi = heterogeneity(ks, ns)
+        lo, hi = wilson(k, n)
+        alo, ahi = adjusted_wilson(k, n, phi)
+        rows.append({"tarih": tarih, "p": p, "kosu": len(ks), "shots": ns[0],
+                     "ort_iki_qubit_kapi": round(sum(d["kapi"]) / len(d["kapi"]), 1),
+                     "toplam_optimum": k, "toplam_shots": n, "P_opt_birlesik": round(k / n, 5),
+                     "P_opt_ideal": d["ideal"], "korunma": round(k / n / d["ideal"], 3),
+                     "chi2": round(chi2, 2), "sd": df, "p_degeri": f"{pval:.3g}",
+                     "phi": round(phi, 2), "GA95_alt": round(lo, 5), "GA95_ust": round(hi, 5),
+                     "GA95_phi_alt": round(alo, 5), "GA95_phi_ust": round(ahi, 5),
+                     "kosu_isabet": " / ".join(str(a) for a, _ in d["kosular"]),
+                     "kosu_P_opt": " / ".join(f"{a / b:.5f}" for a, b in d["kosular"])})
+    return rows
+
+
+def compare(rep):
+    """Tekrarda p = 1 / p = 2 farkı ve tek koşuların gürültüsüz değere göre testi."""
+    (k1, n1), (k2, n2) = ([sum(v) for v in zip(*rep[p]["kosular"])] for p in (1, 2))
+    fisher = stats.fisher_exact([[k1, n1 - k1], [k2, n2 - k2]])[1]
+    welch = stats.ttest_ind(*([a / b for a, b in rep[p]["kosular"]] for p in (1, 2)), equal_var=False).pvalue
+    print(f"\nTekrar ({TEKRAR}): p=1 {k1}/{n1} ↔ p=2 {k2}/{n2}; Fisher p-değeri {fisher:.3g}, Welch {welch:.3g}")
+    for p, d in rep.items():
+        for k, n in d["kosular"]:
+            if k / n > d["ideal"]:
+                bt = stats.binomtest(k, n, d["ideal"]).pvalue
+                print(f"  p={p} koşusu {k}/{n} = {k / n:.5f} > ideal {d['ideal']:.5f}; iki taraflı binom p-değeri {bt:.3g}")
+    return fisher, welch
+
+
+# --------------------------------------------------------------------------
+def plot(sweep, rows, rep, rep_rows, path):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.ticker import FuncFormatter
+
+    plt.rcParams.update({"font.family": "serif", "font.size": 13, "axes.formatter.use_locale": False})
+    fig, ax = plt.subplots(figsize=(6.9, 4.2), dpi=150)
+    ps = [r["p"] for r in rows]
+    x = list(range(len(ps)))
+    ax.plot(x, [r["P_opt_ideal"] for r in rows], "-o", c="#ee6a2c", lw=2.2, ms=9, zorder=3,
+            label="İdeal (gürültüsüz)")
+    ax.axhline(1 / 1024, ls="--", c="0.55", lw=1.5, zorder=1, label="Düzgün rastgele")
+    for xi, p in zip(x, ps):
+        runs = [k / n for k, n in sweep[p]["kosular"]]
+        offs = [-0.1, 0.1, 0.2][:len(runs)]  # birleşik işaretçinin arkasında koşu kalmasın
+        ax.scatter([xi + o for o in offs], runs, s=28, c="#2a72d5", alpha=0.4, lw=0, zorder=2)
+    y = [r["P_opt_birlesik"] for r in rows]
+    err = [[r["P_opt_birlesik"] - r["GA95_phi_alt"] for r in rows],
+           [r["GA95_phi_ust"] - r["P_opt_birlesik"] for r in rows]]
+    ax.errorbar(x, y, yerr=err, fmt="-o", c="#2a72d5", lw=2.2, ms=9, capsize=5, capthick=2, elinewidth=2,
+                zorder=4, label="ibm_fez, 24 Ekim (3 × 1024; %95 GA, φ-düzeltmeli)")
+    # 30 Ekim tekrarı: birleşmez, sola kaydırılmış boş kare
+    xr = [ps.index(r["p"]) - 0.32 for r in rep_rows]
+    for xi, r in zip(xr, rep_rows):
+        runs = [k / n for k, n in rep[r["p"]]["kosular"]]
+        ax.scatter([xi - 0.12, xi + 0.1, xi + 0.16][:len(runs)], runs, s=22, marker="s", facecolors="none",
+                   edgecolors="#173f7a", alpha=0.5, lw=1.0, zorder=2)
+    ax.errorbar(xr, [r["P_opt_birlesik"] for r in rep_rows],
+                yerr=[[r["P_opt_birlesik"] - r["GA95_phi_alt"] for r in rep_rows],
+                      [r["GA95_phi_ust"] - r["P_opt_birlesik"] for r in rep_rows]],
+                fmt="s", c="#173f7a", mfc="white", mew=2, ms=8, capsize=4, capthick=1.6, elinewidth=1.6,
+                zorder=5, label="ibm_fez, 30 Ekim tekrarı (3 × 4000; %95 GA, φ-düzeltmeli)")
+    ax.set_xticks(x, [f"p={r['p']}\n{r['ort_iki_qubit_kapi']:.0f} kapı" for r in rows])
+    ax.set_xlim(-0.55, len(x) - 0.7)
+    ax.set_ylim(0, 0.055)
+    ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.2f}".replace(".", ",") if v else "0"))
+    ax.set_ylabel("P(opt)")
+    ax.grid(color="0.9"); ax.set_axisbelow(True)
+    for s in ("top", "right"):
+        ax.spines[s].set_visible(False)
+    ax.legend(loc="upper left", frameon=False, fontsize=10.5, handletextpad=0.5)
+    fig.savefig(path, bbox_inches="tight", dpi=150)
+    plt.close(fig)
+
+
+# --------------------------------------------------------------------------
+def main():
+    sweep, rep = load_sweep(), load_repeat()
+    assert sorted(rep) == [1, 2] and all(len(d["kosular"]) == 3 for d in rep.values()), rep.keys()
+    for p in rep:  # aynı devre parametreleri: gürültüsüz değerler eşleşmeli
+        assert abs(rep[p]["ideal"] - sweep[p]["ideal"]) < 5e-4, (p, rep[p]["ideal"], sweep[p]["ideal"])
+    rows, rep_rows = summarize(sweep, TARAMA), summarize(rep, TEKRAR)
+    out = RESULTS / "e21_sekil3_tekrar.csv"
+    with open(out, "w", newline="", encoding="utf8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows + rep_rows)
+    print(f"{'tarih':>10} {'p':>2} {'kapı':>6} {'k/N':>10} {'P(opt)':>8} {'kor.':>5} {'φ':>6}  "
+          f"{'Wilson %95':>16}  {'φ-düzeltmeli':>16}")
+    for r in rows + rep_rows:
+        print(f"{r['tarih']:>10} {r['p']:>2} {r['ort_iki_qubit_kapi']:>6} {r['toplam_optimum']:>4}/{r['toplam_shots']:<5} "
+              f"{r['P_opt_birlesik']:>8.5f} {r['korunma']:>5} {r['phi']:>6}  {r['GA95_alt']:.5f}–{r['GA95_ust']:.5f}  "
+              f"{r['GA95_phi_alt']:.5f}–{r['GA95_phi_ust']:.5f}")
+    compare(rep)
+    fig = RESULTS / "sekil3_derinlik_taramasi.png"
+    plot(sweep, rows, rep, rep_rows, fig)
+    print(f"\n{out}\n{fig}")
+
+
+if __name__ == "__main__":
+    main()

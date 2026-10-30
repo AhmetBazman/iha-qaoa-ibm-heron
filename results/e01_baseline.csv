@@ -1,0 +1,6 @@
+senaryo,durum,rotalar,maliyet,uzunluk_km,enerji_kWh,tehdit_km,uygun_rota_sayisi,milp_ikili_degisken,milp_uyusuyor,sure_tamsayim_ms,sure_milp_ms
+1) Yalnız mesafe,optimal,D-4-8-18-17-D | D-20-D,148.82,148.82,0.846 | 0.164,0.0,29,60,True,3.4,218.7
+2) Mesafe + tehdit (ceza),optimal,D-4-8-18-17-D | D-20-D,148.82,148.82,0.846 | 0.164,0.0,29,60,True,4.0,50.7
+3) Mesafe + enerji (tehditsiz),optimal,D-4-18-8-D | D-17-20-D,156.276,156.276,0.553 | 0.420,11.2,20,60,True,4.7,434.3
+4) Mesafe + tehdit + enerji (ceza),optimal,D-4-8-18-D | D-17-20-D,264.739,158.524,0.559 | 0.420,10.622,20,60,True,4.4,285.4
+5) Mesafe + tehdit + enerji (yasak),uygun çözüm yok,,,,,,,,,,

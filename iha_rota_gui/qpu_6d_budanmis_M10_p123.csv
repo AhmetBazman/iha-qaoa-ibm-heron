@@ -1,0 +1,10 @@
+﻿tarih,ornek,seviye,kodlama,M,p,amac,alpha,backend,tekrar,is_id,gonderim_saati,iki_qubit_kapi,derinlik,shots,optimum_sayisi,P_opt,GA95_alt,GA95_ust,P_opt_ideal,rzz_mantiksal,en_iyi_maliyet,klasik_optimum
+2026-10-24,6d,energy,budanmis,10,1,cvar,0.1,ibm_fez,1,dbe8algm94ac738rd1g0,13:15:50,124,234,1024,5,0.00488,0.00209,0.01138,0.0138,34,264.6928,264.6928
+2026-10-24,6d,energy,budanmis,10,1,cvar,0.1,ibm_fez,2,dbe8btvgdj9s73flbvag,13:18:31,116,231,1024,7,0.00684,0.00332,0.01404,0.0138,34,264.6928,264.6928
+2026-10-24,6d,energy,budanmis,10,1,cvar,0.1,ibm_fez,3,dbe8cenpc3tc739l906g,13:19:38,130,245,1024,7,0.00684,0.00332,0.01404,0.0138,34,264.6928,264.6928
+2026-10-24,6d,energy,budanmis,10,2,cvar,0.1,ibm_fez,1,dbe8gi8m…,,294,,1024,8,0.00781,0.00396,0.01534,0.029,68,264.6928,264.6928
+2026-10-24,6d,energy,budanmis,10,2,cvar,0.1,ibm_fez,2,dbe8h1om…,,270,,1024,13,0.01270,0.00743,0.02160,0.029,68,264.6928,264.6928
+2026-10-24,6d,energy,budanmis,10,2,cvar,0.1,ibm_fez,3,dbe8hcvs…,,299,,1024,11,0.01074,0.00601,0.01913,0.029,68,264.6928,264.6928
+2026-10-24,6d,energy,budanmis,10,3,cvar,0.1,ibm_fez,1,dbe8j1ng…,,475,,1024,2,0.00195,0.00054,0.00709,0.0492,102,264.6928,264.6928
+2026-10-24,6d,energy,budanmis,10,3,cvar,0.1,ibm_fez,2,dbe8jbvg…,,448,,1024,10,0.00977,0.00531,0.01788,0.0492,102,264.6928,264.6928
+2026-10-24,6d,energy,budanmis,10,3,cvar,0.1,ibm_fez,3,dbe8jlfp…,,463,,1024,17,0.01660,0.01039,0.02643,0.0492,102,264.6928,264.6928
