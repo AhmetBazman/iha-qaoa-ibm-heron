@@ -1,8 +1,8 @@
-# IBM Heron İşlemcilerinde QAOA ile Enerji ve Tehdit Duyarlı İki İHA'lı Rota Problemi
+# IBM Heron İşlemcilerinde QAOA ile Enerji ve Tehdit Duyarlı İki İHA'lı Rota Optimizasyonu
 
 Makalenin kodu, verisi ve donanım kayıtları:
 
-> A. Bazman, P. Özkan Bakbak, V. G. Böcekçi, M. Peker, B. A. Koşar, "IBM Heron İşlemcilerinde QAOA ile Enerji ve Tehdit Duyarlı İki İHA'lı Rota Problemi: Devre Boyutu, Kodlama ve Ayrıştırma," Marmara Üniversitesi, 2026 (hazırlık aşamasında).
+> A. Bazman, P. Özkan Bakbak, V. G. Böcekçi, M. Peker, B. A. Koşar, "IBM Heron İşlemcilerinde QAOA ile Enerji ve Tehdit Duyarlı İki İHA'lı Rota Optimizasyonu: Kodlama Seçimi, Devre Boyutu ve Ayrıştırma," Marmara Üniversitesi, 2026 (hazırlık aşamasında).
 
 Taşıma kapasitesi, yüke bağlı enerji tüketimi ve statik tehdit bölgesi içeren iki İHA'lı teslimat problemi, rota seçimi (küme bölümleme) QUBO'su olarak yazılır ve IBM Heron işlemcilerinde (ibm_marrakesh, ibm_fez) QAOA ile çözülür. Depo, makaledeki tüm tablo ve şekilleri üreten betikleri, gerçek donanım koşularının iş kimliklerini ve ham ölçüm sayımlarını içerir.
 
@@ -12,7 +12,7 @@ Taşıma kapasitesi, yüke bağlı enerji tüketimi ve statik tehdit bölgesi i�
 src/            Kod tabanı: örnekler, klasik kesin çözücüler (tam sayım, MILP), QUBO kodlamaları,
                 QAOA (durum vektörü ve Qiskit), ayrıştırma, IBM bağlantısı, istatistik
 experiments/    Deneyler e01–e14, e18 (python -m experiments.eNN_... ile çalışır)
-eNN_*.py        Kök dizindeki sonraki analizler (e13–e21; python eNN_....py ile çalışır)
+eNN_*.py        Kök dizindeki sonraki analizler (e13–e22; python eNN_....py ile çalışır)
 tests/          Birim testleri (pytest)
 data/           MDRP-P örnekleri ve parametreleri, Darlan yasak bölge şablonu
 results/        Tüm çıktı CSV/PNG dosyaları; qpu_logs/ ve qpu_2026_10_24/ altında ham sayımlar (JSON)
@@ -52,6 +52,7 @@ Makaledeki sonuçlar Qiskit 2.6.1, qiskit-ibm-runtime 0.51.0 ve qiskit-aer 0.17.
 | `e18_kesin_cozum.py` (`experiments/`) | Kesin klasik çözüm süreleri | II, V-F |
 | `e20_lambda.py` | Aşama-1 yük dengesi ağırlığı λ taraması | III-D |
 | `e21_sekil3_tekrar.py` | ibm_fez derinlik taraması ve 30 Ekim tekrarı | V-D, Şekil 3 |
+| `e22_sekil3.py` | Şekil 3'ün son çizimi (e21 ile aynı veri) | Şekil 3 |
 
 QPU gönderen betikler varsayılan olarak yalnızca plan yazdırır; gerçek gönderim için `--submit` ve onay gerekir. IBM Quantum hesabı `qiskit_ibm_runtime.QiskitRuntimeService.save_account(...)` ile yerel olarak kaydedilmelidir; depoda kimlik bilgisi bulunmaz. `e11_decompose.py --submit` ayrıca kota denetimi için depoda yer almayan `tools/kota.py` dosyasını bekler; özet ve simülasyon kipleri (`--summarize`, `--sim-only`) onsuz çalışır.
 
