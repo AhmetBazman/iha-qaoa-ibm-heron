@@ -1,10 +1,30 @@
-# IBM Heron İşlemcilerinde QAOA ile Enerji ve Tehdit Duyarlı İki İHA'lı Rota Optimizasyonu
+# Energy- and Threat-Aware Two-UAV Route Optimization with QAOA on IBM Heron Processors
 
-Makalenin kodu, verisi ve donanım kayıtları:
+Code, data and hardware records for the manuscript:
 
-> A. Bazman, P. Özkan Bakbak, V. G. Böcekçi, M. Peker, B. A. Koşar, "IBM Heron İşlemcilerinde QAOA ile Enerji ve Tehdit Duyarlı İki İHA'lı Rota Optimizasyonu: Kodlama Seçimi, Devre Boyutu ve Ayrıştırma," Marmara Üniversitesi, 2026 (hazırlık aşamasında).
+> A. Bazman, B. A. Koşar, M. Peker, V. G. Böcekçi, P. Özkan Bakbak, "Energy- and Threat-Aware Two-UAV Route Optimization with QAOA on IBM Heron Processors: Encoding Choice, Circuit Size, and Decomposition," Marmara University, 2026 (submitted).
 
-Taşıma kapasitesi, yüke bağlı enerji tüketimi ve statik tehdit bölgesi içeren iki İHA'lı teslimat problemi, rota seçimi (küme bölümleme) QUBO'su olarak yazılır ve IBM Heron işlemcilerinde (ibm_marrakesh, ibm_fez) QAOA ile çözülür. Depo, makaledeki tüm tablo ve şekilleri üreten betikleri, gerçek donanım koşularının iş kimliklerini ve ham ölçüm sayımlarını içerir.
+A two-UAV delivery problem with payload capacity, load-dependent energy consumption and a static threat zone is written as a route-selection (set-partitioning) QUBO and solved with QAOA on IBM Heron processors (ibm_marrakesh, ibm_fez). The repository contains the scripts that produce the reported values, tables and figures, the IBM job IDs (CSV files) and the raw measurement counts (JSON logs).
+
+The scripts, their comments and the rest of this README are in Turkish. Scripts for the figures and analyses of the English manuscript:
+
+| Script | Output | Manuscript |
+|---|---|---|
+| `e34_sekil1_qip.py` | `results/e34_sekil1_qip.png` | Fig. 1 |
+| `e35_sekil2_qip.py` | `results/e35_sekil2_qip.png` | Fig. 2 |
+| `e36_sekil3_qip.py` | `results/e36_sekil3_qip.png` | Fig. 3 |
+| `e37_sekil4_qip.py` | `results/e37_sekil4_qip.png` | Fig. 4 |
+| `e16_kapi_uyumu.py`, `e29_kapi_uyumu.py` | `results/e16_kapi_uyumu.csv`, `results/e29_kapi_uyumu.csv` | Sect. 5.2, Table 4, baseline-subtracted ratios in Sect. 5.6 |
+| `e17_heterojenlik.py`, `e38_t_referans.py` | `results/e17_heterojenlik.csv`, `results/e38_t_referans.csv` | Sect. 4, Sect. 5.5 |
+| `e23_duyarlilik.py` | `results/e23_duyarlilik.csv` | Sensitivity to speed and battery capacity (Sect. 2) |
+| `e13_sa.py`, `e14_sa.py` | `results/e13_sa.csv`, `results/e14_sa.csv` | Sect. 5.7, Table 7 |
+| `e20_lambda.py` | `results/e20_lambda.csv` | Sect. 3.4, Sect. 5.6 |
+
+Raw counts: `results/qpu_logs/` (ibm_marrakesh, 17–21 October 2026), `results/qpu_2026_10_24/` and `iha_rota_gui/qpu_2026_10_24/` (ibm_fez depth sweep, 24 October 2026), `iha_rota_gui/qpu_2026_10_30/qpu_indirilen/` (ibm_fez repetition, 30 October 2026).
+
+---
+
+Aşağıdaki bölümler Türkçedir; bölüm, tablo ve şekil numaraları makalenin önceki Türkçe taslağına göredir.
 
 ## Klasör yapısı
 
@@ -12,7 +32,7 @@ Taşıma kapasitesi, yüke bağlı enerji tüketimi ve statik tehdit bölgesi i�
 src/            Kod tabanı: örnekler, klasik kesin çözücüler (tam sayım, MILP), QUBO kodlamaları,
                 QAOA (durum vektörü ve Qiskit), ayrıştırma, IBM bağlantısı, istatistik
 experiments/    Deneyler e01–e14, e18 (python -m experiments.eNN_... ile çalışır)
-eNN_*.py        Kök dizindeki sonraki analizler (e13–e22; python eNN_....py ile çalışır)
+eNN_*.py        Kök dizindeki sonraki analizler (e13–e38; python eNN_....py ile çalışır)
 tests/          Birim testleri (pytest)
 data/           MDRP-P örnekleri ve parametreleri, Darlan yasak bölge şablonu
 results/        Tüm çıktı CSV/PNG dosyaları; qpu_logs/ ve qpu_2026_10_24/ altında ham sayımlar (JSON)
@@ -53,6 +73,11 @@ Makaledeki sonuçlar Qiskit 2.6.1, qiskit-ibm-runtime 0.51.0 ve qiskit-aer 0.17.
 | `e20_lambda.py` | Aşama-1 yük dengesi ağırlığı λ taraması | III-D |
 | `e21_sekil3_tekrar.py` | ibm_fez derinlik taraması ve 30 Ekim tekrarı | V-D, Şekil 3 |
 | `e22_sekil3.py` | Şekil 3'ün son çizimi (e21 ile aynı veri) | Şekil 3 |
+| `e23_duyarlilik.py` | Hız × batarya kapasitesi duyarlılık analizi | II |
+| `e24_sekil3.py` – `e28_sekil4_en.py` | Ara taslakların şekilleri (Türkçe/İngilizce); `e25` depoda bulunmayan taslak dosyalarını bekler | – |
+| `e29_kapi_uyumu.py` | M = 16 grubu hariç uyum, taban düşülmüş korunma oranları | V-B, V-F |
+| `e30`–`e33`, `e34`–`e37` `_qip.py` | Dergi biçimindeki şekiller (son hâlleri e34–e37) | Şekil 1–4 |
+| `e38_t_referans.py` | Aşırı yayılım düzeltmesinde t(1) referansı | V-E |
 
 QPU gönderen betikler varsayılan olarak yalnızca plan yazdırır; gerçek gönderim için `--submit` ve onay gerekir. IBM Quantum hesabı `qiskit_ibm_runtime.QiskitRuntimeService.save_account(...)` ile yerel olarak kaydedilmelidir; depoda kimlik bilgisi bulunmaz. `e11_decompose.py --submit` ayrıca kota denetimi için depoda yer almayan `tools/kota.py` dosyasını bekler; özet ve simülasyon kipleri (`--summarize`, `--sim-only`) onsuz çalışır.
 

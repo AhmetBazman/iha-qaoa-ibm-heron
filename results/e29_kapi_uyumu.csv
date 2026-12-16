@@ -1,0 +1,20 @@
+uyum,nokta,a,g_yarim,R2,g_yarim_GA_alt,g_yarim_GA_ust,oran_ham,oran_taban_dusulmus,duzgun_bolu_ideal
+"tüm noktalar, ağırlıksız",31,0.9149,169.5,0.586,117.0,266.7,,,
+"tüm noktalar, a = 1",31,1.0,149.1,0.579,115.7,186.4,,,
+"tüm noktalar, binom ağırlıklı",31,1.2012,74.8,0.258,50.5,145.8,,,
+"ibm_fez hariç, ağırlıksız",28,0.9381,162.5,0.585,107.5,268.5,,,
+"yalnız rota seçimi, ağırlıksız",14,0.755,289.8,0.573,187.6,572.4,,,
+"e10 hariç (e15 ile aynı), ağırlıksız",20,0.8981,220.5,0.703,156.7,333.9,,,
+"tüm noktalar, log-uzay (e08 yöntemi)",31,0.7964,162.8,,,,,,
+log R ~ yalnız kapı,31,,,0.366,,,,,
+log R ~ yalnız qubit,31,,,0.486,,,,,
+log R ~ kapı + qubit,31,,,0.502,,,,,
+log R ~ yalnız kapı [tüm noktalar],31,,,0.366,,,,,
+log R ~ yalnız qubit [tüm noktalar],31,,,0.486,,,,,
+log R ~ kapı + qubit [tüm noktalar],31,,,0.502,,,,,
+log R ~ yalnız kapı [M = 16 grubu hariç],27,,,0.518,,,,,
+log R ~ yalnız qubit [M = 16 grubu hariç],27,,,0.333,,,,,
+log R ~ kapı + qubit [M = 16 grubu hariç],27,,,0.522,,,,,
+"aşama 1, 6 düğüm",10,,,,,,0.972,0.909,0.694
+"aşama 1, 8 düğüm",10,,,,,,0.755,0.64,0.32
+"aşama 1, 10 düğüm",10,,,,,,0.903,0.868,0.263

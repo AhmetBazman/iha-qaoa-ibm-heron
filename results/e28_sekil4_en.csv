@@ -1,0 +1,4 @@
+nodes,qubits,qpu_T10_pct,surrogate_T10_pct,random_T10_pct
+6,4,90.0,100.0,62.5
+8,6,50.0,80.0,15.625
+10,8,60.0,60.0,3.90625
